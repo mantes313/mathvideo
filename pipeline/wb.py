@@ -125,7 +125,8 @@ class WhiteBoard(Scene):
 
     def _sound(self, rt):
         d = min([0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0], key=lambda x: abs(x - rt))
-        self.add_sound(A(f"marker_{d}.wav"))
+        if os.environ.get("WB_WRITE_SFX", "0") == "1":  # rašymo garsas išjungtas pagal nutylėjimą
+            self.add_sound(A(f"marker_{d}.wav"))
 
     def write(self, *mobs, rt=1.0, anim=Write):
         t = ValueTracker(0)

@@ -11,14 +11,16 @@ def mix(vid, lang, video, out, voice=False):
     inputs = ["-i", video, "-stream_loop", "-1", "-i", os.path.join(HERE, "assets", "lofi.wav")]
     music_vol = 0.10 if voice else 0.22
     filters = [f"[1:a]atrim=0:{dur:.2f},afade=t=out:st={max(dur-1.5,0):.2f}:d=1.5,volume={music_vol}[mus]",
-               f"[0:a]volume={0.45 if voice else 0.9}[sfx]"]
+               f"[0:a]volume={0.25 if voice else 0.6}[sfx]"]
     labels = "[sfx][mus]"
     n = 2
     if voice:
         marks = json.load(open(os.path.join(HERE, f"marks4_{vid}_{lang}.json")))
+        pf = os.path.join(HERE, f"pre4_{vid}_{lang}.json")
+        pre = json.load(open(pf)) if os.path.exists(pf) else {}
         for k in [s["key"] for s in VIDEOS[vid]]:
             inputs += ["-i", os.path.join(HERE, "voice4", f"{vid}_{lang}", f"{k}.wav")]
-            ms = int((marks[k] + 0.15) * 1000)
+            ms = max(0, int((marks[k] + 0.15 - pre.get(k, 0)) * 1000))
             filters.append(f"[{n}:a]adelay={ms}|{ms}[v{n}]")
             labels += f"[v{n}]"; n += 1
     filters.append(f"{labels}amix=inputs={n}:normalize=0:duration=first,alimiter=limit=0.9[a]")

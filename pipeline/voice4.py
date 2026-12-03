@@ -36,17 +36,24 @@ def bounds(words):
 
 
 def cut(vk, b):
+    """Kerpa per tylos vidurį tarp segmentų, kad nenukirstų žodžių galų, ir prideda trumpus fade."""
     vid, lang = vk.split("_")
     keys = [s["key"] for s in VIDEOS[vid]]
     assert len(keys) == len(b), (vk, len(keys), len(b))
     d = os.path.join(HERE, "voice4", vk); os.makedirs(d, exist_ok=True)
-    tim = {}
-    for k, (a, e) in zip(keys, b):
-        a = max(0, a - 0.05); e = e + 0.12
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(RAW, f"{vk}.mp3"), "-ss", f"{a:.3f}",
-                        "-to", f"{e:.3f}", "-ar", "44100", "-ac", "1", os.path.join(d, f"{k}.wav")], check=True)
-        tim[k] = round(e - a, 3)
+    tim, pre = {}, {}
+    for i, (k, (a, e)) in enumerate(zip(keys, b)):
+        lo = b[i - 1][1] if i else 0.0
+        hi = b[i + 1][0] if i + 1 < len(b) else e + 0.6
+        a2 = 0.0 if i == 0 else max((lo + a) / 2, a - 0.15)
+        e2 = min((e + hi) / 2, e + 0.35)
+        dur = e2 - a2
+        af = f"afade=t=in:d=0.02,afade=t=out:st={max(dur - 0.06, 0):.3f}:d=0.06"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(RAW, f"{vk}.mp3"), "-ss", f"{a2:.3f}",
+                        "-to", f"{e2:.3f}", "-af", af, "-ar", "44100", "-ac", "1", os.path.join(d, f"{k}.wav")], check=True)
+        tim[k] = round(dur, 3); pre[k] = round(a - a2, 3)
     json.dump(tim, open(os.path.join(HERE, f"timings4_{vid}_{lang}.json"), "w"), indent=1)
+    json.dump(pre, open(os.path.join(HERE, f"pre4_{vid}_{lang}.json"), "w"), indent=1)
     print(vk, round(sum(tim.values()), 1))
 
 
