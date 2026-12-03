@@ -1,0 +1,203 @@
+[
+  {
+    "id": "v1",
+    "slug": "abc",
+    "topic": "laipsniai",
+    "topic_en": "exponents",
+    "tags": ["laipsniai", "rodikliai", "lygčių sistema", "sandauga", "exponents", "powers", "system of equations"],
+    "source": "VBE 2026 A 13",
+    "problem_latex": "a^2 b^3 c^4 = 5^{10},\\quad a^2 b = 5^{6},\\quad a,b,c>0.\\ \\text{Rask } abc.",
+    "answer": "625",
+    "answer_latex": "abc = 5^4 = 625",
+    "steps_latex": ["a^2b^3c^4\\cdot a^2b = 5^{10}\\cdot 5^6", "a^4b^4c^4 = 5^{16}", "(abc)^4 = 5^{16}", "abc = 5^4 = 625"],
+    "rules": [
+      {"latex": "a^m\\cdot a^n = a^{m+n}", "in_formula_sheet": false},
+      {"latex": "a^n b^n c^n = (abc)^n", "in_formula_sheet": false}
+    ],
+    "lt": {
+      "title": "Rask abc per 3 eilutes",
+      "problem": "Duotos lygybės a²b³c⁴ = 5¹⁰ ir a²b = 5⁶, skaičiai a, b, c teigiami. Rask sandaugą abc.",
+      "why": "Ieškoti a, b ir c atskirai neverta, nes lygybių dvi, o nežinomųjų trys. Reikia tik sandaugos, todėl sudauginam lygybes, kad visi laipsniai taptų vienodi.",
+      "trap": null,
+      "rule": "Dauginant laipsnius su tuo pačiu pagrindu, rodiklius sudedam. Formulyne nėra.",
+      "video_file": "videos/1_abc_lt.mp4",
+      "duration_s": 65.3
+    },
+    "en": {
+      "title": "Find abc in 3 lines",
+      "problem": "a²b³c⁴ = 5¹⁰ and a²b = 5⁶, with a, b, c positive. Find the product abc.",
+      "why": "Don't solve for a, b and c separately: two equations, three unknowns. We only need the product, so multiply the equations to make all exponents equal.",
+      "trap": null,
+      "rule": "When you multiply powers with the same base, add the exponents.",
+      "video_file": "videos/1_abc_en.mp4",
+      "duration_s": 49.8
+    }
+  },
+  {
+    "id": "v2",
+    "slug": "kodai",
+    "topic": "kombinatorika",
+    "topic_en": "counting",
+    "tags": ["kombinatorika", "daugybos taisyklė", "skirtingi skaitmenys", "triženkliai skaičiai", "counting", "multiplication principle", "distinct digits"],
+    "source": "VBE 2026 A 5",
+    "problem_latex": "\\text{Kiek triženklių skaičių (100–999) turi visus skirtingus skaitmenis?}",
+    "answer": "648",
+    "answer_latex": "9\\cdot 9\\cdot 8 = 648",
+    "steps_latex": ["\\text{1-as: } 1\\ldots9 \\Rightarrow 9", "\\text{2-as: su nuliu, be panaudoto} \\Rightarrow 9", "\\text{3-ias: be dviejų panaudotų} \\Rightarrow 8", "9\\cdot 9\\cdot 8 = 648"],
+    "rules": [
+      {"latex": "n_1\\cdot n_2\\cdot n_3", "in_formula_sheet": false}
+    ],
+    "lt": {
+      "title": "Beveik visi atsako 720",
+      "problem": "Kodai yra skaičiai nuo 100 iki 999. Kiek kodų turi visus skirtingus skaitmenis?",
+      "why": "10·9·8 netinka, nes kodas negali prasidėti nuliu. Renkam skaitmenis paeiliui ir dauginam variantų skaičius.",
+      "trap": "Atsakymas 720 užskaito ir skaičius, prasidedančius nuliu.",
+      "rule": "Daugybos taisyklė: kai renkamės paeiliui, variantų skaičiai dauginasi. Formulyne nėra.",
+      "video_file": "videos/2_kodai_lt.mp4",
+      "duration_s": 52.7
+    },
+    "en": {
+      "title": "Almost everyone says 720",
+      "problem": "How many numbers from 100 to 999 have three different digits?",
+      "why": "10·9·8 is wrong because a number can't start with zero. Choose digits one after another and multiply the options.",
+      "trap": "720 also counts numbers starting with zero.",
+      "rule": "Counting rule: when choices come one after another, multiply.",
+      "video_file": "videos/2_kodai_en.mp4",
+      "duration_s": 44.5
+    }
+  },
+  {
+    "id": "v3",
+    "slug": "cilindras",
+    "topic": "stereometrija",
+    "topic_en": "geometry",
+    "tags": ["cilindras", "išklotinė", "šoninis paviršius", "pagrindo plotas", "cylinder", "net", "lateral surface"],
+    "source": "VBE 2026 A 7",
+    "problem_latex": "\\text{Cilindro šoninio paviršiaus išklotinė – kvadratas, kurio plotas } 36\\pi^2.\\ \\text{Rask pagrindo plotą.}",
+    "answer": "9π",
+    "answer_latex": "S = \\pi r^2 = 9\\pi",
+    "steps_latex": ["\\text{Išklotinė: } H \\times 2\\pi r", "a = \\sqrt{36\\pi^2} = 6\\pi", "2\\pi r = 6\\pi \\Rightarrow r = 3", "S = \\pi r^2 = 9\\pi"],
+    "rules": [
+      {"latex": "S_{\\text{šon}} = 2\\pi R\\cdot H", "in_formula_sheet": true}
+    ],
+    "lt": {
+      "title": "Išvyniok cilindrą",
+      "problem": "Cilindro šoninio paviršiaus išklotinė yra kvadratas, kurio plotas 36π². Rask pagrindo plotą.",
+      "why": "Išvyniotas šonas yra stačiakampis: aukštis H, plotis 2πr. Kadangi tai kvadratas, kraštinė 6π lygi 2πr.",
+      "trap": "Klausia pagrindo ploto, ne šono.",
+      "rule": "Šoninio paviršiaus formulė yra formulyne, bet išklotinę reikia įsivaizduoti pačiam.",
+      "video_file": "videos/3_cilindras_lt.mp4",
+      "duration_s": 55.3
+    },
+    "en": {
+      "title": "Just unroll it",
+      "problem": "The side of a cylinder unrolls into a square with area 36π². Find the area of the base.",
+      "why": "The unrolled side is a rectangle h by 2πr. It's a square, so its side 6π equals 2πr.",
+      "trap": "They ask for the base, not the side.",
+      "rule": "The side of a cylinder is a rectangle 2πr by h.",
+      "video_file": "videos/3_cilindras_en.mp4",
+      "duration_s": 48.4
+    }
+  },
+  {
+    "id": "v4",
+    "slug": "sachmatai",
+    "topic": "kombinatorika",
+    "topic_en": "counting",
+    "tags": ["kombinatorika", "deriniai", "turnyras", "kiekvienas su kiekvienu", "combinations", "n choose 2", "handshake problem"],
+    "source": "VBE 2026 B 9",
+    "problem_latex": "\\text{24 šachmatininkai, kiekvienas su kiekvienu po vieną partiją. Kiek partijų?}",
+    "answer": "276",
+    "answer_latex": "C_{24}^2 = \\frac{24\\cdot 23}{2} = 276",
+    "steps_latex": ["24\\cdot 23 = 552 \\text{ (kiekviena partija du kartus)}", "\\frac{552}{2} = 276"],
+    "rules": [
+      {"latex": "C_n^2 = \\frac{n(n-1)}{2}", "in_formula_sheet": true}
+    ],
+    "lt": {
+      "title": "Dauguma atsako 552",
+      "problem": "Turnyre 24 šachmatininkai. Kiekvienas su kiekvienu sužaidžia po vieną partiją. Kiek partijų iš viso?",
+      "why": "Kiekvienas sužaidžia 23 partijas, bet 24·23 kiekvieną partiją suskaičiuoja du kartus, todėl dalinam iš 2.",
+      "trap": "552 skaičiuoja partiją A–B ir B–A kaip dvi skirtingas.",
+      "rule": "Derinių formulė, yra formulyne.",
+      "video_file": "videos/4_sachmatai_lt.mp4",
+      "duration_s": null
+    },
+    "en": {
+      "title": "Most people say 552",
+      "problem": "24 chess players. Everyone plays everyone else once. How many games in total?",
+      "why": "Each player plays 23 games, but 24·23 counts every game twice, so divide by 2.",
+      "trap": "552 counts A vs B and B vs A as two games.",
+      "rule": "Combinations: n choose 2 = n(n−1)/2.",
+      "video_file": "videos/4_sachmatai_en.mp4",
+      "duration_s": null
+    }
+  },
+  {
+    "id": "v5",
+    "slug": "bakterijos",
+    "topic": "laipsniai",
+    "topic_en": "exponents",
+    "tags": ["laipsniai", "eksponentinis augimas", "laipsnio laipsnis", "nelyginis daugiklis", "exponential growth", "power of a power"],
+    "source": "VBE 2026 A 12.1",
+    "problem_latex": "\\text{10 bakterijų, kas parą ×4. Kiek po 10 parų? Užrašyk } a\\cdot 2^b,\\ a \\text{ nelyginis.}",
+    "answer": "5·2²¹",
+    "answer_latex": "10\\cdot 4^{10} = 5\\cdot 2^{21}",
+    "steps_latex": ["10\\cdot 4^{10}", "4^{10} = (2^2)^{10} = 2^{20}", "10 = 5\\cdot 2", "5\\cdot 2\\cdot 2^{20} = 5\\cdot 2^{21}"],
+    "rules": [
+      {"latex": "(a^m)^n = a^{m\\cdot n}", "in_formula_sheet": false},
+      {"latex": "a\\cdot a^n = a^{n+1}", "in_formula_sheet": false}
+    ],
+    "lt": {
+      "title": "Atsakymas atrodo teisingas, bet taško negausi",
+      "problem": "Dešimt bakterijų. Kas parą jų padaugėja 4 kartus. Kiek jų bus po 10 parų? Atsakymą užrašyk a·2ᵇ, kur a nelyginis.",
+      "why": "4 yra 2², todėl 4¹⁰ = 2²⁰. Bet 10 lyginis, tad dvejetą iš 10 prijungiam prie laipsnio.",
+      "trap": "10·2²⁰ netinka, nes a turi būti nelyginis.",
+      "rule": "Keliant laipsnį laipsniu, rodikliai dauginasi. Formulyne nėra.",
+      "video_file": "videos/5_bakterijos_lt.mp4",
+      "duration_s": null
+    },
+    "en": {
+      "title": "Looks right, but it's not what they asked",
+      "problem": "Ten bacteria multiply by 4 every day. How many after 10 days? Write it as a·2ᵇ with a odd.",
+      "why": "4 = 2², so 4¹⁰ = 2²⁰. But 10 is even, so move its factor 2 into the power.",
+      "trap": "10·2²⁰ is not accepted: a must be odd.",
+      "rule": "Power of a power: multiply the exponents.",
+      "video_file": "videos/5_bakterijos_en.mp4",
+      "duration_s": null
+    }
+  },
+  {
+    "id": "v6",
+    "slug": "piramide",
+    "topic": "stereometrija",
+    "topic_en": "geometry",
+    "tags": ["piramidė", "aukštinė", "Pitagoro teorema", "Pitagoro trejetai", "5 12 13", "pyramid", "height", "Pythagorean triple"],
+    "source": "VBE 2026 B 13.1",
+    "problem_latex": "\\text{Taisyklingoji keturkampė piramidė: pagrindo įstrižainė 24, šoninė briauna 13. Rask aukštinę.}",
+    "answer": "5",
+    "answer_latex": "EO = \\sqrt{13^2-12^2} = 5",
+    "steps_latex": ["OD = 24/2 = 12", "\\triangle EOD \\text{ statusis}", "EO^2 = 169-144 = 25", "EO = 5"],
+    "rules": [
+      {"latex": "c^2 = a^2 + b^2", "in_formula_sheet": true},
+      {"latex": "3,4,5;\\ 5,12,13;\\ 8,15,17", "in_formula_sheet": false}
+    ],
+    "lt": {
+      "title": "Piramidėje pasislėpęs trikampis",
+      "problem": "Taisyklingosios piramidės pagrindo įstrižainė yra 24, o šoninė briauna 13. Rask aukštinę.",
+      "why": "Aukštinė krenta į įstrižainių susikirtimo tašką, todėl pusė įstrižainės (12), šoninė briauna (13) ir aukštinė sudaro statųjį trikampį.",
+      "trap": null,
+      "rule": "Pitagoro teorema; trejetą 5, 12, 13 verta atpažinti iš karto.",
+      "video_file": "videos/6_piramide_lt.mp4",
+      "duration_s": null
+    },
+    "en": {
+      "title": "A famous triangle hiding in this pyramid",
+      "problem": "A square pyramid has base diagonal 24 and slant edge 13. Find the height.",
+      "why": "The height lands where the diagonals cross, so half the diagonal (12), the edge (13) and the height form a right triangle.",
+      "trap": null,
+      "rule": "Pythagoras; spot the 5, 12, 13 triple instantly.",
+      "video_file": "videos/6_piramide_en.mp4",
+      "duration_s": null
+    }
+  }
+]

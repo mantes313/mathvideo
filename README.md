@@ -41,3 +41,7 @@ Su balsu: sugeneruok įgarsinimą iš `voice_raw4/prompt_<video>_<kalba>.txt` (E
 - Šriftai: Caveat ir Fira Sans (SIL OFL 1.1), Permanent Marker (Apache 2.0).
 - Rankos paveikslėlis: Google Noto Emoji (Apache 2.0), žr. `pipeline/assets/hand/LICENSE-noto-emoji-apache2.txt`.
 - Muzika, garso efektai ir fonai sugeneruoti kodu (`assets.py`, `assets2.py`).
+
+## Katalogas botui
+
+`catalog/` saugo kiekvieno video uždavinį, sprendimą ir nuorodas. Mokinam botas jame ieško panašių uždavinių. Žr. `catalog/README.md`.
