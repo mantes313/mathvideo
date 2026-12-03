@@ -1,5 +1,9 @@
 """Balta lenta + ranka su markeriu, kuri seka rašymą. Bendras visų naujų video šablonas."""
 import json, os
+SLOW = float(os.environ.get("WB_SLOW", "1.25"))      # rašymas lėtesnis
+GAP = float(os.environ.get("WB_GAP", "0.8"))         # pauzė po balso segmento, s
+PADX = float(os.environ.get("WB_PADX", "1.5"))       # pauzės be balso
+END_HOLD = float(os.environ.get("WB_END", "2.5"))    # laikymas pabaigoje, s
 from manim import *
 
 LANG = os.environ.get("VLANG", "lt")
@@ -125,10 +129,11 @@ class WhiteBoard(Scene):
 
     def _sound(self, rt):
         d = min([0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0], key=lambda x: abs(x - rt))
-        if os.environ.get("WB_WRITE_SFX", "0") == "1":  # rašymo garsas išjungtas pagal nutylėjimą
-            self.add_sound(A(f"marker_{d}.wav"))
+        # rašymo garsas labai tylus (vartotojo prašymu); WB_WRITE_GAIN dB, numatyta -18
+        self.add_sound(A(f"marker_{d}.wav"), gain=float(os.environ.get("WB_WRITE_GAIN", "-18")))
 
     def write(self, *mobs, rt=1.0, anim=Write):
+        rt = rt * SLOW
         t = ValueTracker(0)
         f = self._follow(mobs, t)
         if f is None:
@@ -148,8 +153,8 @@ class WhiteBoard(Scene):
     def seg(self, key):
         if self._cur:
             el = self.renderer.time - self._t0
-            need = (self.real[self._cur] + 0.35) if self.real else 0
-            rem = max(need - el, 0 if self.real else self.segs[self._cur]["pad"])
+            need = (self.real[self._cur] + GAP) if self.real else 0
+            rem = max(need - el, 0 if self.real else self.segs[self._cur]["pad"] * PADX)
             if rem > 0.04:
                 self.wait(rem)
         self._cur = key
@@ -212,5 +217,6 @@ class WhiteBoard(Scene):
         self.seg("outro")
         end = fitw(hand(T(lt, en), 74, BLUE)).move_to(UP * y)
         self.write(end, rt=1.0)
-        self.hand_rest(0.4)
+        self.hand_away(0.6)  # markeris išeina iš kadro, kad neuždengtų teksto
         self.finish_marks()
+        self.wait(END_HOLD)  # nenukerpam iškart po rodyklės

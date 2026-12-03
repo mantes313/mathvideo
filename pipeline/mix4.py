@@ -11,7 +11,7 @@ def mix(vid, lang, video, out, voice=False):
     inputs = ["-i", video, "-stream_loop", "-1", "-i", os.path.join(HERE, "assets", "lofi.wav")]
     music_vol = 0.10 if voice else 0.22
     filters = [f"[1:a]atrim=0:{dur:.2f},afade=t=out:st={max(dur-1.5,0):.2f}:d=1.5,volume={music_vol}[mus]",
-               f"[0:a]volume={0.25 if voice else 0.6}[sfx]"]
+               f"[0:a]apad,atrim=0:{dur:.3f},volume={0.35 if voice else 0.7}[sfx]"]
     labels = "[sfx][mus]"
     n = 2
     if voice:
@@ -25,7 +25,7 @@ def mix(vid, lang, video, out, voice=False):
             labels += f"[v{n}]"; n += 1
     filters.append(f"{labels}amix=inputs={n}:normalize=0:duration=first,alimiter=limit=0.9[a]")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex", ";".join(filters),
-                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", out], check=True)
     print("ok", out)
 
 
