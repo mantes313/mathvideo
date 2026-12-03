@@ -1,0 +1,10 @@
+pipeline/media*/
+pipeline/m3_*/
+pipeline/m4_*/
+pipeline/out*/
+pipeline/final*/
+pipeline/preview*/
+pipeline/frames/
+pipeline/l3_*
+pipeline/l4_*
+__pycache__/

@@ -1,0 +1,10 @@
+[warmly] This answer looks right. But it's not what they asked for. [long pause]
+Ten bacteria. Every day they multiply by four. How many after ten days? Write it as a times two to the power b, where a is odd. [long pause]
+Try it yourself. [long pause]
+After ten days we have ten times four to the tenth. [long pause]
+Four is two squared, so four to the tenth is two to the twentieth. [long pause]
+Ten times two to the twentieth? Not yet! Ten is even, and a has to be odd. [long pause]
+Ten is five times two. Move that two into the power. [long pause]
+The rule. A power of a power, you multiply the exponents. Memorise it. [long pause]
+The answer is five times two to the twenty-first. [long pause]
+Did you spot the trap? Comment below.

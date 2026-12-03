@@ -1,0 +1,8 @@
+[warmly] Most people answer five hundred fifty-two. And they're wrong. [long pause]
+Twenty-four chess players. Everyone plays everyone else once. How many games in total? [long pause]
+Try it yourself. [long pause]
+Each player plays twenty-three games. But twenty-four times twenty-three counts every game twice. [long pause]
+Look. Anna against Ben is the same game as Ben against Anna. [long pause]
+So we divide by two. That's the combinations formula, n choose two. [long pause]
+Twenty-four times twenty-three, divided by two, is two hundred seventy-six. [long pause]
+What did you get? Comment below.

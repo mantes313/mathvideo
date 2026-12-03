@@ -1,0 +1,9 @@
+[warmly] There's a famous triangle hiding in this pyramid. [long pause]
+A square pyramid. The base diagonal is twenty-four, and a slant edge is thirteen. Find the height. [long pause]
+Try it yourself. [long pause]
+The height drops to the center of the base, where the diagonals cross. So half the diagonal is twelve. [long pause]
+That gives a right triangle. Hypotenuse thirteen, one leg twelve. [long pause]
+Pythagoras. Thirteen squared minus twelve squared is twenty-five. The square root is five. [long pause]
+Five, twelve, thirteen. Just like three, four, five, it's worth spotting instantly. [long pause]
+The height is five. [long pause]
+Did you know this triangle? Comment below.
