@@ -1,0 +1,13 @@
+{
+ "hook": 0.05,
+ "problem": 0.4,
+ "student": 0.4,
+ "try": 0.4,
+ "mistake": 0.4,
+ "check": 0.4,
+ "fix": 0.4,
+ "intervals": 0.4,
+ "rule": 0.4,
+ "finish": 0.4,
+ "outro": 0.4
+}

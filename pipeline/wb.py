@@ -71,7 +71,7 @@ class WhiteBoard(Scene):
     SCRIPTS = None
 
     def setup(self):
-        self.add(ImageMobject(A("whiteboard.png")).set(height=16))
+        self.add(ImageMobject(A(getattr(self, "BG", "whiteboard.png"))).set(height=16))
         tool = os.environ.get("WB_TOOL", "marker")   # "marker" arba "hand"
         name, hgt = ("marker_pen", 3.0) if tool == "marker" else ("hand_arm", 3.8)
         meta = json.load(open(A(f"hand/{name}.json")))
@@ -168,10 +168,10 @@ class WhiteBoard(Scene):
         json.dump(self.marks, open(os.path.join(HERE, f"marks4_{self.VID}_{LANG}.json"), "w"), indent=1)
 
     # ---------- bendros dalys ----------
-    def countdown(self, y=-1.4):
+    def countdown(self, y=-1.4, lt="Pabandyk pats…", en="Try it yourself…"):
         self.seg("try")
         self.hand_rest(0.3)
-        th = hand(T("Pabandyk pats…", "Try it yourself…"), 76, BLUE).move_to(UP * y)
+        th = fitw(hand(T(lt, en), 76, BLUE)).move_to(UP * y)
         self.play(FadeIn(th), run_time=0.25)
         for k in (3, 2, 1):
             n = title(str(k), 110, ORANGE).next_to(th, DOWN, buff=0.25)

@@ -1,0 +1,11 @@
+[warmly] Šitas sprendimas atrodo teisingas. Bet mokytojas už jį duotų nulį taškų. Ar rasi klaidą? [long pause]
+Išplėstinio kurso uždavinys. Išspręskite nelygybę vienas padalinta iš x mažiau arba lygu vienam. [long pause]
+Taip sprendžia dauguma. Padaugina abi puses iš x ir gauna, kad x didesnis arba lygus vienam. [long pause]
+Sustabdyk ir surask klaidą. [long pause]
+Klaida štai čia. Mes nežinom, ar x teigiamas, ar neigiamas. O padauginus nelygybę iš neigiamo skaičiaus, ženklas apsiverčia. [long pause]
+Patikrinkim. Imkim x lygų minus du. Vienas padalinta iš minus dviejų yra minus pusė, ir tai tikrai mažiau už vienetą. Tinka, bet atsakyme jo nėra. [long pause]
+Teisingai daroma taip. Perkeliam vienetą į kairę ir subendravardiklinam. Gaunam vienas minus x, padalinta iš x, mažiau arba lygu nuliui. [long pause]
+Skaitiklis lygus nuliui, kai x lygus vienam. Vardiklis lygus nuliui, kai x lygus nuliui, todėl nulio imti negalima. Pažymim ženklus ir imam ten, kur minusas. [long pause]
+Taisyklė. Nelygybės nedaugink iš reiškinio, kurio ženklo nežinai. Perkelk viską į vieną pusę ir naudok intervalų metodą. Formulyne to nėra. [long pause]
+Atsakymas. x mažiau už nulį arba x didesnis arba lygus vienam. [long pause]
+Ar būtum pastebėjęs klaidą? Rašyk komentaruose.

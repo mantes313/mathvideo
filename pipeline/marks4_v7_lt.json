@@ -1,0 +1,13 @@
+{
+ "hook": 0.0,
+ "problem": 7.733,
+ "student": 16.367,
+ "try": 24.267,
+ "mistake": 27.8,
+ "check": 38.0,
+ "fix": 50.8,
+ "intervals": 62.2,
+ "rule": 75.4,
+ "finish": 87.1,
+ "outro": 93.8
+}
