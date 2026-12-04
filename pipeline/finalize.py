@@ -24,6 +24,11 @@ for k, m in marks.items():
 L = subprocess.run(["python3", LN, dst, "--measure"], capture_output=True, text=True)
 I = re.search(r"(-?\d+\.\d+)\s*LUFS", L.stdout + L.stderr)
 fd = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",dst],capture_output=True,text=True).stdout)
+subprocess.run(["ffmpeg","-nostats","-i",dst,"-vn","-af","highpass=f=300,lowpass=f=3400,asetnsamples=48000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=/tmp/fz_rms.txt","-f","null","-"],capture_output=True)
+lv=[float(x) for x in re.findall(r"RMS_level=([-\d.]+)",open("/tmp/fz_rms.txt").read())]
+mx=max(lv); act=[x>mx-18 for x in lv]; run=best=0
+for a in act: run=0 if a else run+1; best=max(best,run)
+if best>3: bad.append(f"tyla {best}s")
 for f in (tmp, tmp2, nov): os.remove(f)
 print(f"{dst} dur={fd:.1f}s LUFS={I.group(1) if I else '?'} voice_segments={len(marks)-len(bad)}/{len(marks)} {'OK' if not bad and fd<=60 else 'PROBLEM ' + ' '.join(bad)}")
 sys.exit(1 if bad or fd > 60 else 0)
