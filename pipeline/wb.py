@@ -130,7 +130,8 @@ class WhiteBoard(Scene):
     def _sound(self, rt):
         d = min([0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.0], key=lambda x: abs(x - rt))
         # rašymo garsas labai tylus (vartotojo prašymu); WB_WRITE_GAIN dB, numatyta -18
-        self.add_sound(A(f"marker_{d}.wav"), gain=float(os.environ.get("WB_WRITE_GAIN", "-18")))
+        if os.environ.get("WB_WRITE_SFX", "1") == "1":  # rašymo garsas: 1 įjungtas (labai tylus), 0 išjungtas
+            self.add_sound(A(f"marker_{d}.wav"), gain=float(os.environ.get("WB_WRITE_GAIN", "-18")))
 
     def write(self, *mobs, rt=1.0, anim=Write):
         rt = rt * SLOW

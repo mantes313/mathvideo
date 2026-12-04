@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def mix(vid, lang, video, out, voice=False):
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
-    inputs = ["-i", video, "-stream_loop", "-1", "-i", os.path.join(HERE, "assets", "lofi.wav")]
+    inputs = ["-i", video, "-stream_loop", "-1", "-i", os.path.join(HERE, "assets", os.environ.get("MUSIC", "lofi.wav"))]
     music_vol = 0.10 if voice else 0.22
     filters = [f"[1:a]atrim=0:{dur:.2f},afade=t=out:st={max(dur-1.5,0):.2f}:d=1.5,volume={music_vol}[mus]",
                f"[0:a]apad,atrim=0:{dur:.3f},volume={0.35 if voice else 0.7}[sfx]"]
