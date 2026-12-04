@@ -1,7 +1,7 @@
 """Balta lenta + ranka su markeriu, kuri seka rašymą. Bendras visų naujų video šablonas."""
 import json, os
 SLOW = float(os.environ.get("WB_SLOW", "1.25"))      # rašymas lėtesnis
-GAP = float(os.environ.get("WB_GAP", "0.8"))         # pauzė po balso segmento, s
+GAP = float(os.environ.get("WB_GAP", "0.3"))         # pauzė po balso segmento, s
 PADX = float(os.environ.get("WB_PADX", "1.5"))       # pauzės be balso
 END_HOLD = float(os.environ.get("WB_END", "2.5"))    # laikymas pabaigoje, s
 from manim import *
@@ -176,7 +176,7 @@ class WhiteBoard(Scene):
         for k in (3, 2, 1):
             n = title(str(k), 110, ORANGE).next_to(th, DOWN, buff=0.25)
             self.add_sound(A("wb_tick.wav"))
-            self.add(n); self.wait(0.85); self.remove(n)
+            self.add(n); self.wait(0.6); self.remove(n)
         self.play(FadeOut(th), run_time=0.2)
 
     def rule_card(self, head, lines, stamp_lt, stamp_en, stamp_color=RED, y=-0.6, hold=2.0):

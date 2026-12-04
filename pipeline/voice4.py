@@ -48,10 +48,14 @@ def cut(vk, b):
         a2 = 0.0 if i == 0 else max((lo + a) / 2, a - 0.4)
         e2 = min((e + hi) / 2, e + 0.35)
         dur = e2 - a2
-        af = f"afade=t=in:d=0.02,afade=t=out:st={max(dur - 0.06, 0):.3f}:d=0.06"
+        af = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.04,areverse,"
+              "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,"
+              "afade=t=in:d=0.02,areverse,afade=t=in:d=0.05,areverse")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(RAW, f"{vk}.mp3"), "-ss", f"{a2:.3f}",
                         "-to", f"{e2:.3f}", "-af", af, "-ar", "44100", "-ac", "1", os.path.join(d, f"{k}.wav")], check=True)
-        tim[k] = round(dur, 3); pre[k] = round(a - a2, 3)
+        out = os.path.join(d, f"{k}.wav")
+        real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
+        tim[k] = round(real, 3); pre[k] = 0.0  # tyla nukirpta, balsas prasideda iškart
     json.dump(tim, open(os.path.join(HERE, f"timings4_{vid}_{lang}.json"), "w"), indent=1)
     json.dump(pre, open(os.path.join(HERE, f"pre4_{vid}_{lang}.json"), "w"), indent=1)
     print(vk, round(sum(tim.values()), 1))
