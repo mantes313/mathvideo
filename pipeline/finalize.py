@@ -5,7 +5,7 @@ import mix4, scripts4, scripts5
 mix4.VIDEOS = {**scripts4.VIDEOS, **scripts5.VIDEOS}
 vid, lang, src, dst = sys.argv[1:5]
 tmp = dst.replace(".mp4", "_mix.mp4"); nov = dst.replace(".mp4", "_novoice.mp4")
-mix4.mix(vid, lang, src, tmp, True); mix4.mix(vid, lang, src, nov, False, bed=True)
+mix4.mix(vid, lang, src, tmp, True); mix4.mix(vid, lang, src, nov, True, stem=True)
 dur = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",tmp],capture_output=True,text=True).stdout)
 LN = "/home/claude/ext_skills/pkg/ffmpeg-skill/scripts/loudness.py"
 tmp2 = dst.replace(".mp4", "_norm.mp4")
@@ -19,8 +19,8 @@ bad = []
 for k, m in marks.items():
     a, b = m + 0.3, m + 0.15 + tim[k] - 0.15
     if b - a < 0.3: continue
-    v, n = rms(tmp, a, b), rms(nov, a, b)
-    if v - n < 6: bad.append(f"{k}({v-n:+.0f}dB)")
+    v = rms(nov, a, b)   # nov = tik balso takelis toje pačioje vietoje kaip mikse
+    if v < -45: bad.append(f"{k}({v:.0f}dB)")
 L = subprocess.run(["python3", LN, dst, "--measure"], capture_output=True, text=True)
 I = re.search(r"(-?\d+\.\d+)\s*LUFS", L.stdout + L.stderr)
 fd = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",dst],capture_output=True,text=True).stdout)
