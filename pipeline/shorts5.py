@@ -120,9 +120,9 @@ class V7(Notebook):   # 1/x <= 1
 # =====================================================================
 # Bendras „Rask klaidą“ šablonas (10 segmentų: hook, problem, student, try, mistake, check, fix, rule, finish, outro)
 class Klaida(Notebook):
-    SUB = ("VBE bandomasis, A kursas", "Exam classic")
+    SUB = ("VBE bandomasis, A kursas", "The classic trap")
 
-    def run(self, task, student, err, notes, check, fix, card, answer, check_fn=None, ys=(1.45, 0.05, -1.05)):
+    def run(self, task, student, err, notes, check, fix, card, answer, check_fn=None, ys=(1.45, 0.05, -1.05), fys=(1.5, 0.0, -1.5)):
         head = fitw(title(T("Rask klaidą", "Spot the mistake"), 104, TEACH)).move_to(UP * 6.0)
         sub = fitw(hand(T(*self.SUB), 54, GREY)).next_to(head, DOWN, buff=0.15)
         tk = fitw(task, 8.2).move_to(UP * 3.45)
@@ -151,7 +151,7 @@ class Klaida(Notebook):
         n1 = fitw(hand(notes[0], 72, TEACH), 7.8).move_to(DOWN * 2.25)
         self.write(n1, rt=0.8)
         grade = title("0/2", 76, TEACH).next_to(lines[-1], RIGHT, buff=0.3)
-        over = grade.get_right()[0] - 4.25
+        over = grade.get_right()[0] - 4.05
         if over > 0:
             self.play(lines[-1].animate.shift(LEFT * over), run_time=0.2)
             grade.shift(LEFT * over)
@@ -175,7 +175,6 @@ class Klaida(Notebook):
 
         self.seg("fix")
         self.play(FadeOut(VGroup(*lines, circ, grade, extra)), run_time=0.4)
-        fys = [1.5, 0.0, -1.5]
         fx = []
         for i, f in enumerate(fix):
             fitw(f, 7.6).move_to(UP * fys[i])
@@ -277,3 +276,98 @@ class V10(Klaida):   # sin a when cos a = 12/13, IV ketvirtis
                   "FORMULYNE YRA ✓", "REMEMBER THIS!", GREEN),
             answer=ptex(r"\sin\alpha=-\frac{5}{13}", size=110, color=INK),
             ys=(2.15, 0.45, -1.4))
+
+
+def ats(tex, size=96):
+    return VGroup(hand(T("Ats.:", "Ans:"), 80, PEN), ptex(tex, size=size)).arrange(RIGHT, buff=0.25)
+
+
+class V11(Klaida):   # cos(a+4pi)+cos(-a)
+    VID = "v11"
+
+    def construct(self):
+        self.run(
+            task=ptex(r"\cos(\alpha+4\pi)+\cos(-\alpha)", size=96, color=INK),
+            student=[ptex(r"=\cos\alpha+", r"\cos(-\alpha)", size=92), ptex(r"=\cos\alpha", r"-\cos\alpha", size=92), ats(r"0")],
+            err=(1, 1),
+            notes=[T("cos(−α) = cos α!", "cos(−α) = cos α!"), T("kosinusas – lyginė funkcija", "cosine is an even function")],
+            check=[ptex(r"\alpha=0:\;\; \cos 0+\cos 0=2", size=84, color=GREEN), T("2 ≠ 0, atsakymas neteisingas!", "2 ≠ 0, the answer is wrong!")],
+            fix=[ptex(r"\cos(\alpha+4\pi)=\cos\alpha", size=92, color=INK), ptex(r"\cos(-\alpha)=\cos\alpha", size=92, color=INK),
+                 ptex(r"\cos\alpha+\cos\alpha=2\cos\alpha", size=92, color=INK)],
+            card=(T("LYGINUMAS", "EVEN AND ODD"), [MathTex(r"\cos(-\alpha)=\cos\alpha", font_size=90, color=DARK),
+                                                   MathTex(r"\sin(-\alpha)=-\sin\alpha", font_size=90, color=DARK)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"2\cos\alpha", size=120, color=INK))
+
+
+class V12(Klaida):   # 5th root of cube root of 7^2
+    VID = "v12"
+
+    def construct(self):
+        self.run(
+            task=ptex(r"\sqrt[5]{\sqrt[3]{7^2}}=7^{\,?}", size=100, color=INK),
+            student=[ptex(r"\sqrt[5]{\sqrt[3]{7^2}}=", r"\sqrt[5+3]{7^2}", size=92), ptex(r"=7^{\frac{2}{8}}=7^{\frac{1}{4}}", size=92), ats(r"7^{\frac14}")],
+            err=(0, 1),
+            notes=[T("rodikliai dauginasi, ne sudedami!", "the indices multiply, not add!")],
+            check=[ptex(r"\sqrt[5]{\sqrt[3]{49}}\approx 1{,}30,\;\; 7^{\frac14}\approx 1{,}63", size=80, color=GREEN), T("skaičiai nesutampa!", "the numbers don't match!")],
+            fix=[ptex(r"\sqrt[3]{7^2}=7^{\frac{2}{3}}", size=92, color=INK), ptex(r"\left(7^{\frac{2}{3}}\right)^{\frac{1}{5}}=7^{\frac{2}{3}\cdot\frac{1}{5}}", size=84, color=INK),
+                 ptex(r"=7^{\frac{2}{15}}", size=96, color=INK)],
+            fys=(1.6, -0.25, -2.1),
+            card=(T("ŠAKNIS IŠ ŠAKNIES", "ROOT OF A ROOT"), [MathTex(r"\sqrt[n]{\sqrt[m]{a}}=\sqrt[n\cdot m]{a}", font_size=96, color=DARK)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"7^{\frac{2}{15}}", size=130, color=INK))
+
+
+class V13(Klaida):   # domain of log(x+3)+log(7-x)
+    VID = "v13"
+
+    def construct(self):
+        arba = r"\;\text{arba}\;" if LANG == "lt" else r"\;\text{or}\;"
+        self.run(
+            task=ptex(r"f(x)=\log_{0{,}2}(x+3)+\log_{0{,}2}(7-x)", size=80, color=INK),
+            student=[ptex(r"x+3>0,\;\; 7-x>0", size=92), ptex(r"x>-3", arba, r"x<7", size=92), ats(r"x\in\mathbb{R}")],
+            err=(1, 1),
+            notes=[T("ne „arba“, o „ir“!", "not “or” but “and”!"), T("abu logaritmai turi egzistuoti", "both logs must exist")],
+            check=[ptex(r"x=10:\;\; \log_{0{,}2}(7-10)=\log_{0{,}2}(-3)", size=76, color=TEACH), T("tokio logaritmo nėra!", "that log doesn't exist!")],
+            fix=[ptex(r"x>-3\;\;\text{ir}\;\;x<7" if LANG == "lt" else r"x>-3\;\;\text{and}\;\;x<7", size=92, color=INK),
+                 ptex(r"-3<x<7", size=100, color=GREEN)],
+            card=(T("APIBRĖŽIMO SRITIS", "DOMAIN"), [fitw(hand(T("kelios sąlygos kartu → sankirta", "conditions together → intersection"), 62, DARK), 6.8),
+                                                     MathTex(r"\log_a b:\;\; b>0", font_size=90, color=DARK)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"x\in(-3;\,7)", size=120, color=INK))
+
+
+class V14(Klaida):   # log_0.2 inequality
+    VID = "v14"
+
+    def construct(self):
+        arba = r"\;\text{arba}\;" if LANG == "lt" else r"\;\text{or}\;"
+        self.run(
+            task=ptex(r"\log_{0{,}2}\big((x+3)(7-x)\big)\ge\log_{0{,}2}16", size=76, color=INK),
+            student=[ptex(r"(x+3)(7-x)", r"\ge", r"16", size=92), ptex(r"x^2-4x-5\le 0", size=92), ats(r"x\in[-1;\,5]", size=64)],
+            err=(0, 1),
+            notes=[T("0,2 < 1 → ženklas apsiverčia!", "0.2 < 1 → the sign flips!")],
+            check=[ptex(r"x=0:\;\; \log_{0{,}2}21<\log_{0{,}2}16", size=84, color=TEACH), T("0 netinka, bet atsakyme yra!", "0 fails, but it's in the answer!")],
+            fix=[ptex(r"(x+3)(7-x)\le 16", size=90, color=INK),
+                 ptex(r"x\le -1", arba, r"x\ge 5", size=90, color=INK),
+                 ptex(r"-3<x<7", size=90, color=TEACH)],
+            card=(T("LOGARITMINĖ NELYGYBĖ", "LOG INEQUALITY"), [MathTex(r"0<a<1:\;\; \log_a u\ge\log_a v\;\Leftrightarrow\; u\le v", font_size=70, color=DARK)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"x\in(-3;\,-1]\cup[5;\,7)", size=100, color=INK))
+
+
+class V15(Klaida):   # 4-digit numbers from 0,2,3,5,6,8
+    VID = "v15"
+
+    def construct(self):
+        self.run(
+            task=VGroup(hand(T("Keturženkliai iš", "4-digit numbers from"), 64, INK), ptex(r"\{0,2,3,5,6,8\}", size=84, color=INK)).arrange(RIGHT, buff=0.25),
+            student=[fitw(hand(T("skaitmenys nesikartoja", "no repeated digits"), 62, PEN)), ptex(r"6", r"\cdot 5\cdot 4\cdot 3", size=100), ats(r"360")],
+            err=(1, 0),
+            notes=[T("pirmas skaitmuo negali būti 0!", "the first digit can't be 0!")],
+            check=[ptex(r"0235", size=96, color=TEACH), T("tai triženklis, bet buvo suskaičiuotas!", "that's a 3-digit number, but it was counted!")],
+            fix=[fitw(hand(T("1-as skaitmuo: 5 variantai (be 0)", "1st digit: 5 options (not 0)"), 62, INK), 7.4),
+                 ptex(r"5\cdot 5\cdot 4\cdot 3", size=100, color=INK), ptex(r"=300", size=110, color=GREEN)],
+            card=(T("KOMBINATORIKA", "COUNTING"), [fitw(hand(T("pirma pildyk vietą su apribojimu", "fill the restricted spot first"), 62, DARK), 6.8)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"300", size=130, color=INK))
