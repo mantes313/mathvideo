@@ -1,0 +1,12 @@
+{
+ "hook": 0.08,
+ "problem": 0.4,
+ "try": 0.4,
+ "step1": 0.4,
+ "step2": 0.4,
+ "trap": 0.4,
+ "step3": 0.4,
+ "rule": 0.4,
+ "finish": 0.4,
+ "outro": 0.4
+}

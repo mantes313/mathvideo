@@ -45,7 +45,7 @@ def cut(vk, b):
     for i, (k, (a, e)) in enumerate(zip(keys, b)):
         lo = b[i - 1][1] if i else 0.0
         hi = b[i + 1][0] if i + 1 < len(b) else e + 0.6
-        a2 = 0.0 if i == 0 else max((lo + a) / 2, a - 0.15)
+        a2 = 0.0 if i == 0 else max((lo + a) / 2, a - 0.4)
         e2 = min((e + hi) / 2, e + 0.35)
         dur = e2 - a2
         af = f"afade=t=in:d=0.02,afade=t=out:st={max(dur - 0.06, 0):.3f}:d=0.06"

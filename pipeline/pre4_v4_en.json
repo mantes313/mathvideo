@@ -1,0 +1,10 @@
+{
+ "hook": 0.272,
+ "problem": 0.4,
+ "try": 0.4,
+ "why_not": 0.4,
+ "picture": 0.34,
+ "rule": 0.28,
+ "finish": 0.4,
+ "outro": 0.25
+}
