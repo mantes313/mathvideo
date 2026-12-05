@@ -119,10 +119,32 @@ class V7(Notebook):   # 1/x <= 1
 
 # =====================================================================
 # Bendras „Rask klaidą“ šablonas (10 segmentų: hook, problem, student, try, mistake, check, fix, rule, finish, outro)
+def numline(scene, y, lo, hi, points, bars, unit=None):
+    """Skaičių tiesė: points=[(v, tex, uždaras?)], bars=[(a, b, spalva, aukštis)] (a/b gali būti None = iki krašto)."""
+    W = 7.6
+    unit = unit or W / (hi - lo)
+    X = lambda v: (v - (lo + hi) / 2) * unit
+    axis = Arrow(np.array([-W / 2 - 0.1, y, 0]), np.array([W / 2 + 0.25, y, 0]), buff=0, color=INK, stroke_width=4,
+                 max_tip_length_to_length_ratio=0.03)
+    scene.draw(axis, rt=0.4)
+    grp = VGroup(axis)
+    for (a, b, col, h) in bars:
+        xa = X(a) if a is not None else -W / 2
+        xb = X(b) if b is not None else W / 2
+        bar = Line(np.array([xa, y + h, 0]), np.array([xb, y + h, 0]), color=col, stroke_width=12)
+        scene.draw(bar, rt=0.5); grp.add(bar)
+    for (v, tex, closed) in points:
+        d = Dot(np.array([X(v), y, 0]), radius=0.1, color=INK) if closed else \
+            Circle(radius=0.1, color=INK, stroke_width=4).set_fill("#FFFFFF", 1).move_to(np.array([X(v), y, 0]))
+        lab = MathTex(tex, font_size=56, color=INK).next_to(d, DOWN, buff=0.18)
+        scene.add(d); scene.write(lab, rt=0.25); grp.add(d, lab)
+    return grp
+
+
 class Klaida(Notebook):
     SUB = ("VBE bandomasis, A kursas", "The classic trap")
 
-    def run(self, task, student, err, notes, check, fix, card, answer, check_fn=None, ys=(1.45, 0.05, -1.05), fys=(1.5, 0.0, -1.5)):
+    def run(self, task, student, err, notes, check, fix, card, answer, check_fn=None, ys=(1.45, 0.05, -1.05), fys=None, strikes=(), after_fix=None):
         head = fitw(title(T("Rask klaidą", "Spot the mistake"), 104, TEACH)).move_to(UP * 6.0)
         sub = fitw(hand(T(*self.SUB), 54, GREY)).next_to(head, DOWN, buff=0.15)
         tk = fitw(task, 8.2).move_to(UP * 3.45)
@@ -175,10 +197,22 @@ class Klaida(Notebook):
 
         self.seg("fix")
         self.play(FadeOut(VGroup(*lines, circ, grade, extra)), run_time=0.4)
+        if fys is None:
+            n = len(fix)
+            step = 1.5 if n <= 3 else 1.3
+            top = 1.5 if n <= 3 else 2.3
+            fys = [top - i * step for i in range(n)]
         fx = []
         for i, f in enumerate(fix):
             fitw(f, 7.6).move_to(UP * fys[i])
             self.write(f, rt=0.8); fx.append(f)
+            for (li, pi) in strikes:
+                if li == i:
+                    part = f[pi]
+                    st = Line(part.get_corner(DL) + LEFT * 0.05, part.get_corner(UR) + RIGHT * 0.05, color=TEACH, stroke_width=7)
+                    self.draw(st, rt=0.4); fx.append(st)
+        if after_fix:
+            fx.append(after_fix())
 
         self.seg("rule")
         self.play(FadeOut(VGroup(*fx)), run_time=0.3)
@@ -236,68 +270,8 @@ class V9(Klaida):   # (x+3) sqrt(x+2) = 0
             answer=ptex(r"x=-2", size=120, color=INK))
 
 
-class V10(Klaida):   # sin a when cos a = 12/13, IV ketvirtis
-    VID = "v10"
-
-    def circle_check(self):
-        c0 = DOWN * 3.0 + LEFT * 1.7
-        R = 0.75
-        ax = VGroup(Line(c0 + LEFT * 1.3, c0 + RIGHT * 1.3), Line(c0 + DOWN * 1.3, c0 + UP * 1.3)).set_stroke(INK, 3)
-        circ = Circle(radius=R, color=INK, stroke_width=4).move_to(c0)
-        q4 = Sector(radius=R, angle=PI / 2, start_angle=-PI / 2, color=GREEN, fill_opacity=0.25, stroke_width=0).move_to(c0, aligned_edge=UL)
-        q4.shift(c0 - q4.get_corner(UL))
-        ang = -np.arccos(12 / 13)
-        pt = c0 + R * np.array([np.cos(ang), np.sin(ang), 0])
-        dot = Dot(pt, radius=0.09, color=TEACH)
-        drop = DashedLine(pt, np.array([pt[0], c0[1], 0]), color=TEACH, stroke_width=4)
-        self.draw(ax, circ, rt=0.6)
-        self.play(FadeIn(q4), run_time=0.3)
-        self.write(dot, rt=0.2)
-        self.draw(drop, rt=0.3)
-        lab = fitw(hand(T("IV ketv.: sin < 0", "Q4: sin < 0"), 64, TEACH), 3.0).move_to(DOWN * 3.0 + RIGHT * 1.45)
-        self.write(lab, rt=0.6)
-        return VGroup(ax, circ, q4, dot, drop, lab)
-
-    def construct(self):
-        self.run(
-            task=VGroup(ptex(r"\cos\alpha=\frac{12}{13},", size=90, color=INK), ptex(r"\frac{3\pi}{2}<\alpha<2\pi", size=90, color=INK)).arrange(RIGHT, buff=0.35),
-            student=[ptex(r"\sin^2\alpha=1-\frac{144}{169}=\frac{25}{169}", size=72),
-                     ptex(r"\sin\alpha=", r"\frac{5}{13}", size=80),
-                     VGroup(hand(T("Ats.:", "Ans:"), 80, PEN), ptex(r"\frac{5}{13}", size=84)).arrange(RIGHT, buff=0.25)],
-            err=(1, 1),
-            notes=[T("šaknis duoda ± !", "a square root gives ± !")],
-            check=None,
-            check_fn=self.circle_check,
-            fix=[ptex(r"\sin\alpha=\pm\frac{5}{13}", size=96, color=INK),
-                 ptex(r"\text{IV:}\;\; \sin\alpha<0", size=96, color=TEACH) if LANG == "lt" else ptex(r"\text{Q4:}\;\; \sin\alpha<0", size=96, color=TEACH)],
-            card=(T("SINUSAS IR KOSINUSAS", "SINE AND COSINE"),
-                  [MathTex(r"\sin^2\alpha+\cos^2\alpha=1", font_size=92, color=DARK),
-                   fitw(hand(T("ženklą lemia ketvirtis!", "the quadrant decides the sign!"), 62, DARK), 6.8)],
-                  "FORMULYNE YRA ✓", "REMEMBER THIS!", GREEN),
-            answer=ptex(r"\sin\alpha=-\frac{5}{13}", size=110, color=INK),
-            ys=(2.15, 0.45, -1.4))
-
-
 def ats(tex, size=96):
     return VGroup(hand(T("Ats.:", "Ans:"), 80, PEN), ptex(tex, size=size)).arrange(RIGHT, buff=0.25)
-
-
-class V11(Klaida):   # cos(a+4pi)+cos(-a)
-    VID = "v11"
-
-    def construct(self):
-        self.run(
-            task=ptex(r"\cos(\alpha+4\pi)+\cos(-\alpha)", size=96, color=INK),
-            student=[ptex(r"=\cos\alpha+", r"\cos(-\alpha)", size=92), ptex(r"=\cos\alpha", r"-\cos\alpha", size=92), ats(r"0")],
-            err=(1, 1),
-            notes=[T("cos(−α) = cos α!", "cos(−α) = cos α!"), T("kosinusas – lyginė funkcija", "cosine is an even function")],
-            check=[ptex(r"\alpha=0:\;\; \cos 0+\cos 0=2", size=84, color=GREEN), T("2 ≠ 0, atsakymas neteisingas!", "2 ≠ 0, the answer is wrong!")],
-            fix=[ptex(r"\cos(\alpha+4\pi)=\cos\alpha", size=92, color=INK), ptex(r"\cos(-\alpha)=\cos\alpha", size=92, color=INK),
-                 ptex(r"\cos\alpha+\cos\alpha=2\cos\alpha", size=92, color=INK)],
-            card=(T("LYGINUMAS", "EVEN AND ODD"), [MathTex(r"\cos(-\alpha)=\cos\alpha", font_size=90, color=DARK),
-                                                   MathTex(r"\sin(-\alpha)=-\sin\alpha", font_size=90, color=DARK)],
-                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
-            answer=ptex(r"2\cos\alpha", size=120, color=INK))
 
 
 class V12(Klaida):   # 5th root of cube root of 7^2
@@ -318,44 +292,6 @@ class V12(Klaida):   # 5th root of cube root of 7^2
             answer=ptex(r"7^{\frac{2}{15}}", size=130, color=INK))
 
 
-class V13(Klaida):   # domain of log(x+3)+log(7-x)
-    VID = "v13"
-
-    def construct(self):
-        arba = r"\;\text{arba}\;" if LANG == "lt" else r"\;\text{or}\;"
-        self.run(
-            task=ptex(r"f(x)=\log_{0{,}2}(x+3)+\log_{0{,}2}(7-x)", size=80, color=INK),
-            student=[ptex(r"x+3>0,\;\; 7-x>0", size=92), ptex(r"x>-3", arba, r"x<7", size=92), ats(r"x\in\mathbb{R}")],
-            err=(1, 1),
-            notes=[T("ne „arba“, o „ir“!", "not “or” but “and”!"), T("abu logaritmai turi egzistuoti", "both logs must exist")],
-            check=[ptex(r"x=10:\;\; \log_{0{,}2}(7-10)=\log_{0{,}2}(-3)", size=76, color=TEACH), T("tokio logaritmo nėra!", "that log doesn't exist!")],
-            fix=[ptex(r"x>-3\;\;\text{ir}\;\;x<7" if LANG == "lt" else r"x>-3\;\;\text{and}\;\;x<7", size=92, color=INK),
-                 ptex(r"-3<x<7", size=100, color=GREEN)],
-            card=(T("APIBRĖŽIMO SRITIS", "DOMAIN"), [fitw(hand(T("kelios sąlygos kartu → sankirta", "conditions together → intersection"), 62, DARK), 6.8),
-                                                     MathTex(r"\log_a b:\;\; b>0", font_size=90, color=DARK)],
-                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
-            answer=ptex(r"x\in(-3;\,7)", size=120, color=INK))
-
-
-class V14(Klaida):   # log_0.2 inequality
-    VID = "v14"
-
-    def construct(self):
-        arba = r"\;\text{arba}\;" if LANG == "lt" else r"\;\text{or}\;"
-        self.run(
-            task=ptex(r"\log_{0{,}2}\big((x+3)(7-x)\big)\ge\log_{0{,}2}16", size=76, color=INK),
-            student=[ptex(r"(x+3)(7-x)", r"\ge", r"16", size=92), ptex(r"x^2-4x-5\le 0", size=92), ats(r"x\in[-1;\,5]", size=64)],
-            err=(0, 1),
-            notes=[T("0,2 < 1 → ženklas apsiverčia!", "0.2 < 1 → the sign flips!")],
-            check=[ptex(r"x=0:\;\; \log_{0{,}2}21<\log_{0{,}2}16", size=84, color=TEACH), T("0 netinka, bet atsakyme yra!", "0 fails, but it's in the answer!")],
-            fix=[ptex(r"(x+3)(7-x)\le 16", size=90, color=INK),
-                 ptex(r"x\le -1", arba, r"x\ge 5", size=90, color=INK),
-                 ptex(r"-3<x<7", size=90, color=TEACH)],
-            card=(T("LOGARITMINĖ NELYGYBĖ", "LOG INEQUALITY"), [MathTex(r"0<a<1:\;\; \log_a u\ge\log_a v\;\Leftrightarrow\; u\le v", font_size=70, color=DARK)],
-                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
-            answer=ptex(r"x\in(-3;\,-1]\cup[5;\,7)", size=100, color=INK))
-
-
 class V15(Klaida):   # 4-digit numbers from 0,2,3,5,6,8
     VID = "v15"
 
@@ -371,3 +307,122 @@ class V15(Klaida):   # 4-digit numbers from 0,2,3,5,6,8
             card=(T("KOMBINATORIKA", "COUNTING"), [fitw(hand(T("pirma pildyk vietą su apribojimu", "fill the restricted spot first"), 62, DARK), 6.8)],
                   "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
             answer=ptex(r"300", size=130, color=INK))
+
+
+class V10(Klaida):   # sin a, kai cos a = 12/13, 3pi/2 < a < 2pi
+    VID = "v10"
+
+    def circle_check(self):
+        c0 = DOWN * 3.45 + LEFT * 2.0
+        R = 0.75
+        ax = VGroup(Line(c0 + LEFT * 1.1, c0 + RIGHT * 1.1), Line(c0 + DOWN * 1.05, c0 + UP * 1.05)).set_stroke(INK, 3)
+        circ = Circle(radius=R, color=INK, stroke_width=4).move_to(c0)
+        q4 = Sector(radius=R, angle=PI / 2, start_angle=-PI / 2, color=GREEN, fill_opacity=0.3, stroke_width=0)
+        q4.shift(c0 - q4.get_corner(UL))
+        l1 = MathTex(r"\tfrac{3\pi}{2}", font_size=50, color=TEACH).next_to(c0 + DOWN * R, DOWN + LEFT * 0.2, buff=0.1)
+        l2 = MathTex(r"2\pi", font_size=50, color=TEACH).next_to(c0 + RIGHT * R, UP + RIGHT * 0.2, buff=0.1)
+        ang = -np.arccos(12 / 13)
+        pt = c0 + R * np.array([np.cos(ang), np.sin(ang), 0])
+        dot = Dot(pt, radius=0.09, color=TEACH)
+        drop = DashedLine(pt, np.array([pt[0], c0[1], 0]), color=TEACH, stroke_width=4)
+        self.draw(ax, circ, rt=0.6)
+        self.write(l1, l2, rt=0.5)
+        self.play(FadeIn(q4), run_time=0.3)
+        self.write(dot, rt=0.2)
+        self.draw(drop, rt=0.3)
+        lab1 = ptex(r"\tfrac{3\pi}{2}<\alpha<2\pi", size=64, color=INK)
+        lab2 = hand(T("→ IV ketvirtis", "→ quadrant IV"), 58, TEACH)
+        lab3 = hand(T("sin α < 0", "sin α < 0"), 62, TEACH)
+        lab = VGroup(lab1, lab2, lab3).arrange(DOWN, buff=0.18, aligned_edge=LEFT).move_to(DOWN * 3.35 + RIGHT * 1.75)
+        fitw(lab, 3.6)
+        for m in lab:
+            self.write(m, rt=0.5)
+        return VGroup(ax, circ, q4, l1, l2, dot, drop, lab)
+
+    def construct(self):
+        self.run(
+            task=VGroup(ptex(r"\cos\alpha=\frac{12}{13},", size=90, color=INK), ptex(r"\frac{3\pi}{2}<\alpha<2\pi", size=90, color=INK)).arrange(RIGHT, buff=0.35),
+            student=[ptex(r"\sin^2\alpha=1-\frac{144}{169}=\frac{25}{169}", size=72),
+                     ptex(r"\sin\alpha=", r"\frac{5}{13}", size=80),
+                     VGroup(hand(T("Ats.:", "Ans:"), 80, PEN), ptex(r"\frac{5}{13}", size=84)).arrange(RIGHT, buff=0.25)],
+            err=(1, 1),
+            notes=[T("šaknis duoda ± !", "a square root gives ± !")],
+            check=None,
+            check_fn=self.circle_check,
+            fix=[ptex(r"\sin\alpha=\pm\sqrt{\frac{25}{169}}=\pm\frac{5}{13}", size=88, color=INK),
+                 VGroup(ptex(r"\tfrac{3\pi}{2}<\alpha<2\pi\;\Rightarrow", size=88, color=INK), hand(T("IV ketv.", "quadrant IV"), 66, INK)).arrange(RIGHT, buff=0.2),
+                 ptex(r"\sin\alpha<0\;\Rightarrow\;\sin\alpha=-\frac{5}{13}", size=88, color=TEACH)],
+            card=(T("SINUSAS IR KOSINUSAS", "SINE AND COSINE"),
+                  [MathTex(r"\sin^2\alpha+\cos^2\alpha=1", font_size=92, color=DARK),
+                   fitw(hand(T("ženklą lemia ketvirtis!", "the quadrant decides the sign!"), 62, DARK), 6.8)],
+                  "FORMULYNE YRA ✓", "REMEMBER THIS!", GREEN),
+            answer=ptex(r"\sin\alpha=-\frac{5}{13}", size=110, color=INK),
+            ys=(2.15, 0.45, -1.4))
+
+
+class V11(Klaida):   # cos(a+4pi)+cos(-a)
+    VID = "v11"
+
+    def construct(self):
+        self.run(
+            task=ptex(r"\cos(\alpha+4\pi)+\cos(-\alpha)", size=96, color=INK),
+            student=[ptex(r"=\cos\alpha+", r"\cos(-\alpha)", size=92), ptex(r"=\cos\alpha", r"-\cos\alpha", size=92), ats(r"0")],
+            err=(1, 1),
+            notes=[T("cos(−α) = cos α!", "cos(−α) = cos α!"), T("kosinusas lyginis", "cosine is even")],
+            check=[ptex(r"\alpha=0:\;\; \cos 0+\cos 0=2", size=84, color=GREEN), T("2 ≠ 0, atsakymas neteisingas!", "2 ≠ 0, the answer is wrong!")],
+            fix=[ptex(r"\cos(\alpha", r"+4\pi", r")=\cos\alpha", size=92, color=INK),
+                 fitw(hand(T("4π = 2 · 2π, o periodas 2π", "4π = 2 · 2π, the period is 2π"), 62, TEACH), 7.4),
+                 ptex(r"\cos(-\alpha)=\cos\alpha", size=92, color=INK),
+                 ptex(r"\cos\alpha+\cos\alpha=2\cos\alpha", size=92, color=INK)],
+            strikes=[(0, 1)],
+            card=(T("LYGINUMAS IR PERIODAS", "EVEN AND PERIODIC"), [MathTex(r"\cos(-\alpha)=\cos\alpha", font_size=86, color=DARK),
+                                                   MathTex(r"\cos(\alpha+2\pi k)=\cos\alpha", font_size=86, color=DARK)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"2\cos\alpha", size=120, color=INK))
+
+
+class V13(Klaida):   # domain of log(x+3)+log(7-x)
+    VID = "v13"
+
+    def construct(self):
+        arba = r"\;\text{arba}\;" if LANG == "lt" else r"\;\text{or}\;"
+        self.run(
+            task=ptex(r"f(x)=\log_{0{,}2}(x+3)+\log_{0{,}2}(7-x)", size=80, color=INK),
+            student=[ptex(r"x+3>0,\;\; 7-x>0", size=92), ptex(r"x>-3", arba, r"x<7", size=92), ats(r"x\in\mathbb{R}")],
+            err=(1, 1),
+            notes=[T("ne „arba“, o „ir“!", "not “or” but “and”!"), T("abu logaritmai turi egzistuoti", "both logs must exist")],
+            check=[ptex(r"x=10:\;\; \log_{0{,}2}(7-10)=\log_{0{,}2}(-3)", size=76, color=TEACH), T("tokio logaritmo nėra!", "that log doesn't exist!")],
+            fix=[ptex(r"x+3>0\;\Rightarrow\;x>-3", size=92, color=INK),
+                 ptex(r"7-x>0\;\Rightarrow\;x<7", size=92, color=INK)],
+            fys=(2.3, 0.9),
+            after_fix=lambda: numline(self, -1.2, -6, 10, [(-3, "-3", False), (7, "7", False)],
+                                      [(-3, None, BLUE, 0.45), (None, 7, ORANGE, 0.75), (-3, 7, GREEN, 0.0)]),
+            card=(T("APIBRĖŽIMO SRITIS", "DOMAIN"), [fitw(hand(T("kelios sąlygos kartu → sankirta", "conditions together → intersection"), 62, DARK), 6.8),
+                                                     MathTex(r"\log_a b:\;\; b>0", font_size=90, color=DARK)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"x\in(-3;\,7)", size=120, color=INK))
+
+
+class V14(Klaida):   # log_0.2 inequality
+    VID = "v14"
+
+    def construct(self):
+        arba = r"\;\text{arba}\;" if LANG == "lt" else r"\;\text{or}\;"
+        flip = VGroup(ptex(r"0{,}2<1\;\Rightarrow", size=92, color=TEACH),
+                      hand(T("ženklas apsiverčia", "the sign flips"), 72, TEACH)).arrange(RIGHT, buff=0.25)
+        self.run(
+            task=ptex(r"\log_{0{,}2}\big((x+3)(7-x)\big)\ge\log_{0{,}2}16", size=76, color=INK),
+            student=[ptex(r"(x+3)(7-x)", r"\ge", r"16", size=92), ptex(r"x^2-4x-5\le 0", size=92), ats(r"x\in[-1;\,5]", size=64)],
+            err=(0, 1),
+            notes=[T("0,2 < 1 → ženklas apsiverčia!", "0.2 < 1 → the sign flips!")],
+            check=[ptex(r"x=0:\;\; \log_{0{,}2}21<\log_{0{,}2}16", size=84, color=TEACH), T("0 netinka, bet atsakyme yra!", "0 fails, but it's in the answer!")],
+            fix=[flip,
+                 ptex(r"(x+3)(7-x)", r"\le", r"16", size=88, color=INK).set_color_by_tex(r"\le", TEACH),
+                 ptex(r"x\le -1", arba, r"x\ge 5", size=88, color=INK),
+                 VGroup(hand(T("sritis:", "domain:"), 66, INK), ptex(r"-3<x<7", size=88, color=INK)).arrange(RIGHT, buff=0.25)],
+            fys=(2.35, 1.2, 0.05, -1.1),
+            after_fix=lambda: numline(self, -2.75, -5, 9, [(-3, "-3", False), (-1, "-1", True), (5, "5", True), (7, "7", False)],
+                                      [(-3, 7, GREY, 0.55), (-3, -1, GREEN, 0.0), (5, 7, GREEN, 0.0)]),
+            card=(T("LOGARITMINĖ NELYGYBĖ", "LOG INEQUALITY"), [MathTex(r"0<a<1:\;\; \log_a u\ge\log_a v\;\Leftrightarrow\; u\le v", font_size=70, color=DARK)],
+                  "FORMULYNE NĖRA!", "REMEMBER THIS!", TEACH),
+            answer=ptex(r"x\in(-3;\,-1]\cup[5;\,7)", size=100, color=INK))

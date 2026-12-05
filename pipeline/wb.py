@@ -155,7 +155,13 @@ class WhiteBoard(Scene):
         if self._cur:
             el = self.renderer.time - self._t0
             need = (self.real[self._cur] + GAP) if self.real else 0
-            rem = max(need - el, 0 if self.real else self.segs[self._cur]["pad"] * PADX)
+            if self.real:
+                rem = max(need - el, 0)
+            elif os.environ.get("WB_EST", "1") == "1":
+                # peržiūra be balso: laikas pagal numatomą balso trukmę (~12,5 simb./s)
+                rem = len(self.segs[self._cur][LANG]) / 12.5 + GAP - el
+            else:
+                rem = self.segs[self._cur]["pad"] * PADX
             if rem > 0.04:
                 self.wait(rem)
         self._cur = key
@@ -174,10 +180,13 @@ class WhiteBoard(Scene):
         self.hand_rest(0.3)
         th = fitw(hand(T(lt, en), 76, BLUE)).move_to(UP * y)
         self.play(FadeIn(th), run_time=0.25)
+        tick = float(os.environ.get("WB_TICK", "1.0"))
         for k in (3, 2, 1):
-            n = title(str(k), 110, ORANGE).next_to(th, DOWN, buff=0.25)
+            n = title(str(k), 120, ORANGE).next_to(th, DOWN, buff=0.25)
             self.add_sound(A("wb_tick.wav"))
-            self.add(n); self.wait(0.6); self.remove(n)
+            self.play(FadeIn(n, scale=0.6), run_time=0.25)
+            self.wait(tick - 0.5)
+            self.play(FadeOut(n), run_time=0.25)
         self.play(FadeOut(th), run_time=0.2)
 
     def rule_card(self, head, lines, stamp_lt, stamp_en, stamp_color=RED, y=-0.6, hold=2.0):
