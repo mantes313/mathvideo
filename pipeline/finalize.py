@@ -21,6 +21,7 @@ for k, m in marks.items():
     if b - a < 0.3: continue
     v = rms(nov, a, b)   # nov = tik balso takelis toje pačioje vietoje kaip mikse
     if v < -45: bad.append(f"{k}({v:.0f}dB)")
+    if os.environ.get("FZ_DEBUG"): print(k, round(a,1), round(b,1), v)
 L = subprocess.run(["python3", LN, dst, "--measure"], capture_output=True, text=True)
 I = re.search(r"(-?\d+\.\d+)\s*LUFS", L.stdout + L.stderr)
 fd = float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",dst],capture_output=True,text=True).stdout)
