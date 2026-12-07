@@ -2,7 +2,8 @@
 python3 finalize.py v5 lt out4/V5_lt.mp4 final4/5_bakterijos_lt.mp4"""
 import json, subprocess, sys, os, re
 import mix4, scripts4, scripts5
-mix4.VIDEOS = {**scripts4.VIDEOS, **scripts5.VIDEOS}
+import scripts6
+mix4.VIDEOS = {**scripts4.VIDEOS, **scripts5.VIDEOS, **scripts6.VIDEOS}
 vid, lang, src, dst = sys.argv[1:5]
 tmp = dst.replace(".mp4", "_mix.mp4"); nov = dst.replace(".mp4", "_novoice.mp4")
 mix4.mix(vid, lang, src, tmp, True); mix4.mix(vid, lang, src, nov, True, stem=True)
